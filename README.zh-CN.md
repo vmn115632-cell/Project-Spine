@@ -24,7 +24,7 @@
 
 ## 构建和参与
 
-推荐 Windows x64、Git 和 Node.js 22.12 以上的 22.x 或 24.x。执行 `npm ci`、`npm run bootstrap:electron`、`npm test` 和 `npm run build`。
+推荐 Windows x64、Git 和 Node.js 22.12 以上的 22.x 或 24.x。执行 `npm ci --ignore-scripts`、`npm run bootstrap:electron`、`npm test` 和 `npm run build`。
 
 [源码构建说明](docs/BUILD.zh-CN.md)包含安装包生成步骤。[贡献指南](CONTRIBUTING.zh-CN.md)说明如何提供可复现的报告、提交改动。[安全联络](SECURITY.md)用于安全问题，[路线图](ROADMAP.md)记录维护重点。
 

@@ -27,7 +27,7 @@ The desktop interface is currently in Simplified Chinese. See [installation and 
 Use Windows x64, Git, and Node.js 22.12+ on the 22.x line or Node.js 24.x.
 
 ```powershell
-npm ci
+npm ci --ignore-scripts
 npm run bootstrap:electron
 npm test
 npm run build
