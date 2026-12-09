@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "0.1",
+  "project": {
+    "name": "Community repair workshop",
+    "description": "A synthetic example for planning a one-day community repair workshop."
+  },
+  "nodes": [
+    {
+      "id": "plan",
+      "type": "phase",
+      "title": "Plan the workshop",
+      "goal": "Agree on the format and resources",
+      "children": [
+        {
+          "id": "format",
+          "type": "decision",
+          "title": "Choose an event format",
+          "status": "done",
+          "decisionResult": "An open repair session with a short introduction.",
+          "children": []
+        },
+        {
+          "id": "supplies",
+          "type": "module",
+          "title": "Prepare supplies",
+          "goal": "Provide one shared set of basic tools",
+          "children": [
+            {
+              "id": "inventory",
+              "type": "task",
+              "title": "List the tools",
+              "status": "done",
+              "outputs": [
+                "Shared tools checklist"
+              ],
+              "children": []
+            },
+            {
+              "id": "station",
+              "type": "task",
+              "title": "Set up the practice station",
+              "status": "doing",
+              "goal": "Make the space ready for the rehearsal",
+              "tasks": [
+                {
+                  "title": "Label the tools",
+                  "isCompleted": true
+                },
+                {
+                  "title": "Put the checklist on the table"
+                }
+              ],
+              "definitionOfDone": "A volunteer can find every tool and explain the safety checklist.",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "type": "phase",
+      "title": "Run and review the workshop",
+      "children": [
+        {
+          "id": "welcome",
+          "type": "task",
+          "title": "Welcome participants",
+          "status": "todo",
+          "children": []
+        },
+        {
+          "id": "retrospective",
+          "type": "task",
+          "title": "Record lessons for the next event",
+          "status": "todo",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

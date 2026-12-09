@@ -1,11 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build output
+out/
+dist/
+release/
+
+# Test and coverage output
+coverage/
+test-results/
+.test-out/
+.storage-test-out/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor and OS files
+.idea/
+.vscode/
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# 本地宣传图来源目录；公开版本使用 promo 中的语义化副本。
-/宣传图/
+# TypeScript incremental state
+*.tsbuildinfo
 
-# 安装包通过 GitHub Releases 分发，不直接提交到展示仓库。
-release/**/*.exe
-release/**/*.msi
-release/**/*.blockmap
+# Local application data
+.local-data/
+.profiles/
+.installer-test/

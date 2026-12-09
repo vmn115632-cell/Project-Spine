@@ -1,0 +1,52 @@
+{
+  "name": "project-spine-preview",
+  "productName": "Project Spine Preview",
+  "version": "0.2.0-rc.2",
+  "private": true,
+  "description": "A desktop application for keeping long-running projects on track.",
+  "author": "Mr. Vmn",
+  "main": "./out/main/main.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "typecheck:node": "tsc --noEmit -p tsconfig.node.json --composite false",
+    "typecheck:web": "tsc --noEmit -p tsconfig.web.json --composite false",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json --composite false && tsc --noEmit -p tsconfig.web.json --composite false",
+    "test": "npm run test:unit && npm run test:storage",
+    "test:unit": "tsc -p tsconfig.test.json && node --test .test-out/tests/blueprintImport.test.js .test-out/tests/canvasModel.test.js .test-out/tests/dataRootLocator.test.js .test-out/tests/frameworkBuilderTree.test.js .test-out/tests/miniProjectMap.test.js .test-out/tests/miniQuickActions.test.js .test-out/tests/miniWindow.test.js .test-out/tests/nodeDetail.test.js .test-out/tests/nodeService.test.js .test-out/tests/projectDeletion.test.js .test-out/tests/projectHub.test.js .test-out/tests/surfaceTransition.test.js .test-out/tests/treeInteraction.test.js .test-out/tests/uiState.test.js .test-out/tests/windowsPackaging.test.js",
+    "test:storage": "tsc -p tsconfig.storage-test.json && node scripts/test-storage.mjs",
+    "build": "tsc --noEmit -p tsconfig.node.json --composite false && tsc --noEmit -p tsconfig.web.json --composite false && electron-vite build",
+    "icon:win": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Generate-WindowsIcon.ps1",
+    "package": "npm run bootstrap:electron && npm run build && electron-builder --win dir --x64 --publish never",
+    "dist": "npm run bootstrap:electron && npm run build && electron-builder --win nsis --x64 --publish never",
+    "start": "electron-vite preview",
+    "bootstrap:electron": "install-electron"
+  },
+  "dependencies": {
+    "@xyflow/react": "12.11.6",
+    "better-sqlite3": "13.0.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "zustand": "5.0.15"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "9.6.0",
+    "@types/node": "24.13.4",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "electron": "44.12.2",
+    "electron-builder": "26.18.1",
+    "electron-vite": "5.0.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "overrides": {
+    "source-map-js": "1.3.0",
+    "tar": "8.1.5",
+    "undici@>=7 <8": "7.30.1"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "esModuleInterop": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "rootDir": ".",
+    "outDir": ".storage-test-out"
+  },
+  "include": [
+    "electron/application/**/*.ts",
+    "electron/domain/**/*.ts",
+    "electron/storage/**/*.ts",
+    "src/models/**/*.ts",
+    "tests/projectRepositoryContract.ts",
+    "tests/storageRecovery.electron.ts",
+    "tests/dataRootMigration.electron.ts",
+    "tests/sqliteFoundation.electron.ts"
+  ]
+}

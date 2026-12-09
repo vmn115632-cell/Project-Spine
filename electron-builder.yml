@@ -1,0 +1,54 @@
+appId: com.vmn.projectspine.preview
+productName: Project Spine Preview
+copyright: Copyright © 2026 Mr. Vmn
+
+directories:
+  output: release
+
+files:
+  - out/**/*
+  - '!**/*.map'
+
+extraResources:
+  - from: LICENSE
+    to: LICENSE.ProjectSpine.txt
+  - from: THIRD_PARTY_NOTICES.md
+  - from: third-party
+    to: third-party
+  - from: resources/project-spine-icon.png
+    to: icons/project-spine-icon.png
+  - from: resources/project-spine.ico
+    to: icons/project-spine.ico
+
+asar: true
+asarUnpack:
+  - node_modules/better-sqlite3/**/*
+
+npmRebuild: false
+electronDist: node_modules/electron/dist
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: resources/project-spine.ico
+  executableName: Project Spine Preview
+  artifactName: Project-Spine-Preview-Setup-${version}.${ext}
+  requestedExecutionLevel: asInvoker
+  signAndEditExecutable: true
+  signExecutable: false
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  createDesktopShortcut: false
+  createStartMenuShortcut: true
+  shortcutName: Project Spine Preview
+  uninstallDisplayName: Project Spine Preview
+  installerIcon: resources/project-spine.ico
+  uninstallerIcon: resources/project-spine.ico
+  installerHeaderIcon: resources/project-spine.ico
+  artifactName: Project-Spine-Preview-Setup-${version}.${ext}
+  deleteAppDataOnUninstall: false

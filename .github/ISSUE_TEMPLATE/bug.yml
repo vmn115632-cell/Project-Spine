@@ -1,0 +1,18 @@
+name: Bug report
+description: Report a reproducible problem in Project Spine.
+body:
+  - type: markdown
+    attributes:
+      value: Use a synthetic project. Remove personal paths, logs, and database contents. Report security issues using SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Project Spine and Windows versions
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, observed result, and expected result
+    validations:
+      required: true
