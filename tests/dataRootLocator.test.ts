@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
@@ -47,7 +47,7 @@ test('distinguishes empty, unknown and valid existing Project Spine roots', () =
     writeFileSync(join(existing, 'storage-meta.json'), '{}')
     assert.equal(locator.inspectTarget(existing, defaultRoot).kind, 'EXISTING')
     locator.setActiveRoot(existing)
-    assert.equal(locator.resolveActiveRoot().toLocaleLowerCase(), existing.toLocaleLowerCase())
+    assert.equal(locator.resolveActiveRoot().toLocaleLowerCase(), realpathSync.native(existing).toLocaleLowerCase())
   } finally {
     rmSync(root, { recursive: true, force: true })
   }

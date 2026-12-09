@@ -1,5 +1,5 @@
 import { strict as assert } from 'node:assert'
-import { existsSync, mkdirSync, readdirSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, realpathSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { ProjectService } from '../electron/application/projectService'
@@ -76,7 +76,7 @@ export async function verifyDataRootMigration(testRoot: string): Promise<void> {
 
   await migration.migrate(targetRoot)
   sourceManager.close()
-  assert.equal(locator.resolveActiveRoot().toLocaleLowerCase(), targetRoot.toLocaleLowerCase())
+  assert.equal(locator.resolveActiveRoot().toLocaleLowerCase(), realpathSync.native(targetRoot).toLocaleLowerCase())
   assert.equal(existsSync(resolveStoragePaths(sourceRoot).databaseFile), true, 'source data is preserved')
   assert.equal(existsSync(resolveStoragePaths(targetRoot).databaseFile), true, 'target database exists')
   assert.ok(readdirSync(resolveStoragePaths(targetRoot).backupDirectory).length >= 2, 'existing and migration backups are migrated')
